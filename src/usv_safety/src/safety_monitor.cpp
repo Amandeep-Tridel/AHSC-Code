@@ -43,6 +43,7 @@ public:
             "/usv/system/battery", rclcpp::SensorDataQoS(),
             [this](const usv_msgs::msg::BatteryStatus::SharedPtr msg) {
                 battery_status_ = *msg;
+                battery_received_ = true;
             });
         
         obstacle_sub_ = create_subscription<usv_msgs::msg::ObstacleArray>(
@@ -86,7 +87,7 @@ private:
             state = SafetyState::ERROR;
         }
         
-        if (battery_status_.state_of_charge < min_battery_pct_) {
+        if (battery_received_ && battery_status_.state_of_charge < min_battery_pct_) {
             if (battery_status_.state_of_charge < 10.0) {
                 errors.push_back("CRITICAL BATTERY: " + 
                                std::to_string(battery_status_.state_of_charge) + "%");
@@ -171,6 +172,7 @@ private:
     usv_msgs::msg::BatteryStatus battery_status_;
     usv_msgs::msg::ObstacleArray obstacles_;
     bool odom_received_ = false;
+    bool battery_received_ = false;
     
     rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_sub_;
     rclcpp::Subscription<usv_msgs::msg::BatteryStatus>::SharedPtr battery_sub_;

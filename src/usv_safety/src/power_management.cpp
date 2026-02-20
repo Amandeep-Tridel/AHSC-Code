@@ -33,7 +33,9 @@ public:
             [this]() { updateLoop(); });
         
         soc_ = 100.0;
-        discharge_rate_ = 0.05;
+        discharge_rate_ = 0.01;
+        
+        updateLoop();
         
         RCLCPP_INFO(get_logger(), "Power management initialized");
     }

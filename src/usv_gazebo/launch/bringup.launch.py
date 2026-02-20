@@ -40,14 +40,6 @@ def generate_launch_description():
         Node(
             package='tf2_ros',
             executable='static_transform_publisher',
-            name='world_to_map',
-            arguments=['0', '0', '0', '0', '0', '0', 'world', 'map'],
-            parameters=[{'use_sim_time': use_sim_time}],
-        ),
-        
-        Node(
-            package='tf2_ros',
-            executable='static_transform_publisher',
             name='map_to_odom',
             arguments=['0', '0', '0', '0', '0', '0', 'map', 'odom'],
             parameters=[{'use_sim_time': use_sim_time}],
@@ -105,7 +97,7 @@ def generate_launch_description():
             package='usv_obstacle',
             executable='obstacle_avoidance_node',
             name='obstacle_avoidance',
-            parameters=[{'use_sim_time': use_sim_time}],
+            parameters=[{'use_sim_time': use_sim_time, 'safety_radius': 10.0}],
             output='screen'
         ),
         

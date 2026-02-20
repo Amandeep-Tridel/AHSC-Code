@@ -9,6 +9,8 @@ ekf_filter_node:
     base_link_frame: base_link
     world_frame: odom
     
+    publish_tf: false
+    
     odom0: /usv/navigation/wheel_odom
     odom0_config: [false, false, false,
                    false, false, false,

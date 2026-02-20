@@ -12,6 +12,8 @@ find_package(geometry_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(usv_msgs REQUIRED)
 find_package(tf2_ros REQUIRED)
+find_package(tf2 REQUIRED)
+find_package(visualization_msgs REQUIRED)
 
 add_executable(sensor_sim_node
   src/sensor_sim_node.cpp
@@ -24,7 +26,7 @@ target_include_directories(sensor_sim_node PUBLIC
 )
 
 ament_target_dependencies(sensor_sim_node
-  rclcpp sensor_msgs geometry_msgs nav_msgs usv_msgs tf2_ros
+  rclcpp sensor_msgs geometry_msgs nav_msgs usv_msgs tf2_ros tf2 visualization_msgs
 )
 
 install(TARGETS sensor_sim_node

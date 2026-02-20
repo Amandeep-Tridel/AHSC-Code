@@ -49,6 +49,13 @@ Visualization Manager:
       Size: 0.05
       Topic: /usv/sensors/lidar
       
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Obstacles
+      Namespaces:
+        obstacles: true
+        obstacle_labels: true
+      Topic: /usv/simulation/obstacles
+      
     - Alpha: 1.0
       Axes Length: 1.0
       Axes Radius: 0.1
@@ -85,8 +92,8 @@ Visualization Manager:
         Stereo Rendering: false
       Name: TopDown
       Near Clip Distance: 0.01
-      Scale: 50.0
-      Target Frame: base_link
+      Scale: 10.0
+      Target Frame: map
       Value: TopDown (ortho)
       X: 0
       Y: 0

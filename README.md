@@ -135,13 +135,19 @@ Raw MBES Data (512 beams @ 5 Hz)
            └──► Real-Time Grid (CUDA CUBE)
 ```
 
-## Safety Features
+## Safety Features & Demonstrations
 
-- **Geofence Monitoring** - Boundary, depth, and traffic zone violations
-- **Battery Management** - Auto power mode switching based on SoC
-- **Collision Avoidance** - CPA/TCPA calculation with COLREGS compliance
-- **Emergency Stop** - Immediate thruster shutdown on critical events
-- **Lost Comms** - Autonomous return-to-base or station-keep behavior
+- **Collision Avoidance** - CPA/TCPA calculation with robust COLREGS compliance via low-aggressiveness PID steering for gentle, sweeping evasion arcs.
+- **Survey Path Adherence** - `survey_controller` features calibrated angular rate tracking for perfectly broad U-turns at waypoint boundaries.
+- **Geofence Monitoring** - Boundary, depth, and traffic zone violations.
+- **Battery Management** - Auto power mode switching based on SoC.
+- **Emergency Stop** - Immediate thruster shutdown on critical events.
+- **Lost Comms** - Autonomous return-to-base or station-keep behavior.
+
+### Visualizations
+*(Insert screenshots of the USV performing survey turns and evading obstacles here)*
+> `![Survey Loop Sweeping](screenshots/survey_loop.png)`
+> `![Obstacle Evasion](screenshots/evasion.png)`
 
 ## Configuration
 
