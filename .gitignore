@@ -1,0 +1,27 @@
+# Build artifacts
+build/
+install/
+log/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# C++
+*.o
+*.so
+*.a
+
+# Colcon
+COLCON_IGNORE
+
+# OS
+.DS_Store
+Thumbs.db
