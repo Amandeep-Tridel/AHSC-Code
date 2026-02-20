@@ -23,7 +23,7 @@ ament_target_dependencies(power_management
 )
 
 install(TARGETS safety_monitor_node power_management
-  DESTINATION lib/${PROJECT_NAME}
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
 install(DIRECTORY

@@ -26,7 +26,7 @@ ament_target_dependencies(obstacle_avoidance_node
 )
 
 install(TARGETS obstacle_avoidance_node
-  DESTINATION lib/${PROJECT_NAME}
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
 install(DIRECTORY

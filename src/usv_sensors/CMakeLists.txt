@@ -28,7 +28,7 @@ ament_target_dependencies(sensor_sim_node
 )
 
 install(TARGETS sensor_sim_node
-  DESTINATION lib/${PROJECT_NAME}
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
 install(DIRECTORY

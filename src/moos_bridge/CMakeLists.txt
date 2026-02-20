@@ -27,7 +27,7 @@ ament_target_dependencies(moos_bridge_node
 )
 
 install(TARGETS moos_bridge_node
-  DESTINATION lib/${PROJECT_NAME}
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
 install(DIRECTORY

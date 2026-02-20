@@ -1,7 +1,7 @@
 import os
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, Command
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
@@ -22,7 +22,37 @@ def generate_launch_description():
         FindPackageShare('usv_description'), 'config', 'usv.rviz'
     ])
     
+    urdf_file = PathJoinSubstitution([
+        FindPackageShare('usv_description'), 'urdf', 'usv.urdf.xacro'
+    ])
+    
+    robot_description = Command(['xacro ', urdf_file])
+    
     nodes = [
+        Node(
+            package='robot_state_publisher',
+            executable='robot_state_publisher',
+            name='robot_state_publisher',
+            parameters=[{'use_sim_time': use_sim_time, 'robot_description': robot_description}],
+            output='screen'
+        ),
+        
+        Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            name='world_to_map',
+            arguments=['0', '0', '0', '0', '0', '0', 'world', 'map'],
+            parameters=[{'use_sim_time': use_sim_time}],
+        ),
+        
+        Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            name='map_to_odom',
+            arguments=['0', '0', '0', '0', '0', '0', 'map', 'odom'],
+            parameters=[{'use_sim_time': use_sim_time}],
+        ),
+        
         Node(
             package='usv_sensors',
             executable='sensor_sim_node',
@@ -81,7 +111,7 @@ def generate_launch_description():
         
         Node(
             package='usv_safety',
-            executable='safety_monitor',
+            executable='safety_monitor_node',
             name='safety_monitor',
             parameters=[{'use_sim_time': use_sim_time}],
             output='screen'
@@ -106,6 +136,6 @@ def generate_launch_description():
     ]
     
     return LaunchDescription([
-        DeclareLaunchArgument('use_sim_time', default_value='true'),
+        DeclareLaunchArgument('use_sim_time', default_value='false'),
         GroupAction(nodes)
     ])

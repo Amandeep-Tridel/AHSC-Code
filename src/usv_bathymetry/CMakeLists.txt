@@ -40,7 +40,7 @@ ament_target_dependencies(bathymetry_node rclcpp sensor_msgs nav_msgs usv_msgs)
 install(TARGETS usv_bathymetry_core bathymetry_node
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
-  RUNTIME DESTINATION bin
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
 install(DIRECTORY include/

@@ -37,7 +37,7 @@ ament_target_dependencies(survey_controller
 )
 
 install(TARGETS thruster_controller survey_controller
-  DESTINATION lib/${PROJECT_NAME}
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
 install(DIRECTORY
