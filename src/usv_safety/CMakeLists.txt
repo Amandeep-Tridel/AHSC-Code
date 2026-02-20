@@ -13,17 +13,16 @@ find_package(nav_msgs REQUIRED)
 find_package(usv_msgs REQUIRED)
 
 add_executable(safety_monitor_node src/safety_monitor.cpp)
-
-target_include_directories(safety_monitor_node PUBLIC
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  $<INSTALL_INTERFACE:include>
-)
-
 ament_target_dependencies(safety_monitor_node
   rclcpp std_msgs geometry_msgs nav_msgs usv_msgs
 )
 
-install(TARGETS safety_monitor_node
+add_executable(power_management src/power_management.cpp)
+ament_target_dependencies(power_management
+  rclcpp std_msgs usv_msgs
+)
+
+install(TARGETS safety_monitor_node power_management
   DESTINATION lib/${PROJECT_NAME}
 )
 
